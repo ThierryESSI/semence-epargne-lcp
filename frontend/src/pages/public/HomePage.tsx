@@ -294,6 +294,10 @@ export default function HomePage() {
             style={{ background: 'rgba(246,90,4,0.1)', color: PRI, border: `1.5px solid ${PRI}`, borderRadius: 8, padding: '7px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
             Adhésion UNARCI
           </button>
+          <button onClick={() => navigate('/vhsm')}
+            style={{ background: 'rgba(28,91,155,0.1)', color: SEC, border: `1.5px solid ${SEC}`, borderRadius: 8, padding: '7px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
+            Adhésion ONG VHSM
+          </button>
           <button onClick={() => navigate('/login')}
             style={{ background: 'transparent', color: SEC, border: `1.5px solid ${SEC}`, borderRadius: 8, padding: '7px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
             Connexion
@@ -565,6 +569,10 @@ export default function HomePage() {
             <div onClick={() => navigate('/unarci')}
               style={{ fontSize: 12, marginBottom: 8, cursor: 'pointer', color: '#FFB380' }}>
               Adhésion UNARCI
+            </div>
+            <div onClick={() => navigate('/vhsm')}
+              style={{ fontSize: 12, marginBottom: 8, cursor: 'pointer', color: '#80C8FF' }}>
+              Adhésion ONG VHSM
             </div>
             <a href="#formulaire" style={{ fontSize: 12, color: '#FFB380', textDecoration: 'none' }}>Faire une demande</a>
           </div>

@@ -8,6 +8,7 @@ import { Spinner } from './components/ui/DS';
 
 const HomePage = lazy(() => import('./pages/public/HomePage'));
 const UnarciPage = lazy(() => import('./pages/public/UnarciPage'));
+const VhsmPage   = lazy(() => import('./pages/public/VhsmPage'));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const AdminClients = lazy(() => import('./pages/admin/Clients'));
@@ -31,6 +32,7 @@ const Chat       = lazy(() => import('./pages/admin/Chat'));
 const Galerie    = lazy(() => import('./pages/admin/Galerie'));
 const ClientChat = lazy(() => import('./pages/client/ClientChat'));
 const UnarciAgency = lazy(() => import('./pages/admin/UnarciAgency'));
+const VhsmAgency   = lazy(() => import('./pages/admin/VhsmAgency'));
 const RechargesSMS = lazy(() => import('./pages/admin/RechargesSMS'));
 const AgenceOperations = lazy(() => import('./pages/admin/AgenceOperations'));
 const ForceChangePasswordPage = lazy(() => import('./pages/auth/ForceChangePasswordPage'));
@@ -69,6 +71,7 @@ export default function App() {
         {/* Page publique */}
         <Route path="/"      element={<HomePage />} />
         <Route path="/unarci" element={<UnarciPage />} />
+        <Route path="/vhsm"   element={<VhsmPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/app"   element={<HomeRedirect />} />
         <Route path="/changer-mot-de-passe" element={<Protected><ForceChangePasswordPage /></Protected>} />
@@ -89,6 +92,7 @@ export default function App() {
           <Route path="galerie"       element={<Protected roles={['SUPER_ADMIN','MASTER']}><Galerie /></Protected>} />
           <Route path="admins"        element={<Protected roles={['SUPER_ADMIN','MASTER']}><GestionAdmins /></Protected>} />
           <Route path="unarci"        element={<Protected roles={['SUPER_ADMIN','MASTER','DISTRIBUTEUR_AGREE','DISTRIBUTEUR_INTERNE']}><UnarciAgency /></Protected>} />
+          <Route path="vhsm"          element={<Protected roles={['SUPER_ADMIN','MASTER','DISTRIBUTEUR_AGREE','DISTRIBUTEUR_INTERNE']}><VhsmAgency /></Protected>} />
           <Route path="recharges-sms"  element={<Protected roles={['SUPER_ADMIN','MASTER']}><RechargesSMS /></Protected>} />
           <Route path="agence"         element={<AgenceOperations />} />
           <Route path="offline"       element={<OfflinePage />} />

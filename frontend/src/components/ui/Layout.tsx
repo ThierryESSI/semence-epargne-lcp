@@ -19,6 +19,7 @@ const NAV_ADMIN = [
   { to:'/admin/ia',             label:'Analyse IA',        icon:'◆' },
   { to:'/admin/galerie',        label:'Galerie photos',    icon:'▢' },
   { to:'/admin/unarci',         label:'Adhésions UNARCI',  icon:'◎' },
+  { to:'/admin/vhsm',           label:'Adhésions VHSM',    icon:'♿' },
   { to:'/admin/agence',         label:'Opérations agence',  icon:'◈' },
   { to:'/admin/recharges-sms',  label:'Recharges SMS',     icon:'◎' },
   { to:'/admin/admins',         label:'Gestion Admins',    icon:'◉' },

@@ -151,4 +151,9 @@ export const tpl = {
     appliquerTemplate('SMS_TPL_ADHESION',
       `UNARCI LCP\nBonjour ${nom}!\nAdhesion enregistree.\nCompte: ${numeroCompte}\nTel: ${tel}\nMdp: ${pwd}\nAcces: ${url}\nValidez en payant ${fCFA(montant)} par mobile money au ${numeroPaie}.`,
       { nom, prenom: nom.split(' ')[0], numeroCompte, tel, pwd, montant: fCFA(montant), numeroPaie, url }),
+
+  vhsmAdhesion: (nom: string, numeroCompte: string, tel: string, pwd: string, montant: number, numeroPaie: string, url: string) =>
+    appliquerTemplate('SMS_TPL_ADHESION_VHSM',
+      `ONG VHSM LCP\nBonjour ${nom}!\nAdhesion enregistree.\nCompte: ${numeroCompte}\nTel: ${tel}\nMdp: ${pwd}\nAcces: ${url}\nValidez en payant ${fCFA(montant)} au ${numeroPaie}.`,
+      { nom, prenom: nom.split(' ')[0], numeroCompte, tel, pwd, montant: fCFA(montant), numeroPaie, url }),
 };
