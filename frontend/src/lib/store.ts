@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { api } from './api';
 
-interface User {
+export interface User {
   id: string; email: string; nom: string; prenom: string;
   role: string; telephone: string; whatsapp?: string;
   notifWhatsapp?: boolean; notifEmail?: boolean;
@@ -17,6 +17,7 @@ interface AuthStore {
   user: User | null;
   isLoading: boolean;
   setAuth: (user: User, accessToken: string, refreshToken: string) => void;
+  updateUser: (patch: Partial<User>) => void;
   login: (identifiant: string, password: string) => Promise<void>;
   logout: () => void;
   fetchMe: () => Promise<void>;
@@ -24,18 +25,21 @@ interface AuthStore {
 
 export const useAuthStore = create<AuthStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       isLoading: false,
 
-      // Appelé par LoginPage après succès
       setAuth: (user, accessToken, refreshToken) => {
         localStorage.setItem('access_token', accessToken);
         localStorage.setItem('refresh_token', refreshToken);
         set({ user });
       },
 
-      // Login direct depuis le store (optionnel)
+      updateUser: (patch) => {
+        const current = get().user;
+        if (current) set({ user: { ...current, ...patch } });
+      },
+
       login: async (identifiant, password) => {
         set({ isLoading: true });
         try {
@@ -59,7 +63,11 @@ export const useAuthStore = create<AuthStore>()(
         try {
           const { data } = await api.get('/auth/me');
           set({ user: data.data });
-        } catch { /* token expiré → login */ }
+        } catch {
+          localStorage.removeItem('access_token');
+          localStorage.removeItem('refresh_token');
+          set({ user: null });
+        }
       },
     }),
     { name: 'semenceep-auth', partialize: (s) => ({ user: s.user }) }

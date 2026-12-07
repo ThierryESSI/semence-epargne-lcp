@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuthStore } from '../../lib/store';
 import { C } from '../../lib/design';
 import { GlobalStyles } from './DS';
+import InstallPWA from './InstallPWA';
 import logo from '../../assets/logo.png';
 
 const NAV_ADMIN = [
@@ -116,9 +117,7 @@ export default function Layout() {
               style={{ fontSize:11, color:C.secondary, textDecoration:'none', fontWeight:600, padding:'4px 10px', background:C.secondaryPl, borderRadius:20 }}>
               Support
             </a>
-            <div style={{ position:'relative', cursor:'pointer' }}>
-              <span style={{ fontSize:18, color:C.textMuted }}>◉</span>
-            </div>
+
             <div style={{ display:'flex', alignItems:'center', gap:9 }}>
               <div style={{ width:32, height:32, background:`linear-gradient(135deg,${C.primary},${C.primaryDark})`, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:700, fontSize:12, flexShrink:0 }}>
                 {initials}
@@ -135,6 +134,9 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Bouton flottant d'installation PWA */}
+      <InstallPWA />
     </div>
   );
 }

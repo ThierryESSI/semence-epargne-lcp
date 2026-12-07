@@ -9,30 +9,28 @@ import logo from '../../assets/logo.png';
 
 export default function ForceChangePasswordPage() {
   const navigate = useNavigate();
-  const { setAuth, user } = useAuthStore();
-  const [password, setPassword]       = useState('');
-  const [confirm, setConfirm]         = useState('');
-  const [loading, setLoading]         = useState(false);
-  const [error, setError]             = useState('');
+  const { updateUser, user } = useAuthStore();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
-
     if (password.length < 8) return setError('Le mot de passe doit faire au moins 8 caractères');
     if (password !== confirm) return setError('Les mots de passe ne correspondent pas');
 
     setLoading(true);
     try {
       await api.put('/auth/force-password', { nouveauPassword: password });
-      // Mettre à jour le store pour retirer le flag
-      if (user) {
-        setAuth({ ...user, mustChangePassword: false } as any, localStorage.getItem('access_token') || '', localStorage.getItem('refresh_token') || '');
-      }
+      updateUser({ mustChangePassword: false });
       navigate(user?.role === 'CLIENT' ? '/client' : '/admin', { replace: true });
     } catch (err: any) {
       setError(err.response?.data?.error || 'Erreur lors du changement de mot de passe');
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

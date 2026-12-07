@@ -266,9 +266,9 @@ export default function HomePage() {
 
   function handleForm(e: React.FormEvent) {
     e.preventDefault();
-    // Envoie via WhatsApp si pas d'API formulaire
-    const msg = encodeURIComponent(`Demande de crédit Semence Epargne\nNom: ${form.nom}\nEmail: ${form.email}\nTéléphone: ${form.telephone}\nMontant souhaité: ${form.montant} FCFA`);
-    window.open(`https://wa.me/${cms.SITE_WHATSAPP?.replace(/\D/g,'')}?text=${msg}`, '_blank');
+    const msg = encodeURIComponent(`Demande Semence Epargne\nNom: ${form.nom}\nEmail: ${form.email}\nTelephone: ${form.telephone}\nMontant souhaite: ${form.montant} FCFA`);
+    const numero = (cms.SITE_WHATSAPP || '').replace(/\D/g,'');
+    if (numero) window.open(`https://wa.me/${numero}?text=${msg}`, '_blank');
     setSent(true);
   }
 

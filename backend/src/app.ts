@@ -41,10 +41,22 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: false, // Géré par Cloudflare en prod
 }));
+const allowedOrigins = (process.env.FRONTEND_URL || 'https://app.semenceep.ci')
+  .split(',')
+  .map(s => s.trim())
+  .filter(Boolean);
+if (process.env.NODE_ENV !== 'production') {
+  for (const o of ['http://localhost:3000', 'http://127.0.0.1:3000']) {
+    if (!allowedOrigins.includes(o)) allowedOrigins.push(o);
+  }
+}
 app.use(cors({
-  origin:      process.env.FRONTEND_URL || 'https://app.semenceep.ci',
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    return cb(new Error('Origin non autorisée par CORS'));
+  },
   credentials: true,
-  methods:     ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+  methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
 }));
 app.use(rateLimit({ windowMs:15*60*1000, max:300, standardHeaders:true }));
 app.use(express.json({ limit:'10mb', verify:(req: any, _res: any, buf: Buffer) => { req.rawBody = buf.toString('utf8'); } }));

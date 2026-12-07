@@ -18,10 +18,9 @@ export default function LoginPage() {
     e.preventDefault();
     setError(''); setLoading(true);
     try {
-      const { data } = await api.post('/auth/login', { identifiant, password });
+      const { data } = await api.post('/auth/login', { identifiant: identifiant.trim(), password });
       setAuth(data.user, data.accessToken, data.refreshToken);
-      const role = data.user.role;
-      navigate(role === 'CLIENT' ? '/client' : '/admin');
+      navigate(data.user.role === 'CLIENT' ? '/client' : '/admin');
     } catch(err: any) {
       setError(err.response?.data?.error || 'Identifiant ou mot de passe incorrect');
     } finally { setLoading(false); }
